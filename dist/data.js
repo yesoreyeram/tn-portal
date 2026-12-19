@@ -1,8 +1,16 @@
-const records=[];
-function add(group,name,url,ta='',type='help',tags=''){
- records.push({id:records.length,group,name,url:'https://'+url,ta,type,tags})
+const records = [];
+function add(group, name, url, ta = "", type = "help", tags = "") {
+  records.push({
+    id: records.length,
+    group,
+    name,
+    url: "https://" + url,
+    ta,
+    type,
+    tags,
+  });
 }
-const catalogue=`
+const catalogue = `
 #Certificates & identity
 Birth and death certificates|crstn.org/|பிறப்பு இறப்பு சான்றிதழ்|record|birth certificate death certificate download
 e-Sevai certificates|www.tnesevai.tn.gov.in/citizen/|இ சேவை சான்றிதழ்கள்|apply|income community nativity caste legal heir esevai
@@ -151,18 +159,107 @@ MyScheme|www.myscheme.gov.in/
 India Post|www.indiapost.gov.in/
 `;
 let group;
-for(const line of catalogue.trim().split('\n')){if(line.startsWith('#')) group=line.slice(1);else add(group,...line.split('|'))}
-const towns='www.tnurbantree.tn.gov.in/';
-const alias={Coimbatore:'Kovai கோவை',Tiruchirappalli:'Trichy Tiruchi திருச்சி',Chennai:'Madras சென்னை',Madurai:'மதுரை',Thoothukudi:'Tuticorin',Uthagamandalam:'Ooty',Nilgiris:'Ooty',Tirunelveli:'Nellai',Kancheepuram:'Kanchipuram',Thanjavur:'Tanjore',Salem:'சேலம்'};
-for(const n of 'Ariyalur Chengalpattu Chennai Coimbatore Cuddalore Dharmapuri Dindigul Erode Kallakurichi Kancheepuram Kanniyakumari Karur Krishnagiri Madurai Mayiladuthurai Nagapattinam Namakkal Perambalur Pudukkottai Ramanathapuram Ranipet Salem Sivaganga Tenkasi Thanjavur Theni Nilgiris Thoothukudi Tiruchirappalli Tirunelveli Tirupathur Tiruppur Tiruvallur Tiruvannamalai Tiruvarur Vellore Viluppuram Virudhunagar'.split(' '))add('Districts',n,n.toLowerCase()+'.nic.in/','','help',alias[n]);
-for(const n of 'Chennai Avadi Coimbatore Cuddalore Dindigul Erode Hosur Kancheepuram Karaikudi Karur Kumbakonam Madurai Nagercoil Namakkal Pudukkottai Salem Sivakasi Tambaram Thanjavur Thoothukudi Tiruchirappalli Tirunelveli Tiruppur Tiruvannamalai Vellore'.split(' '))add('City corporations',n,({Chennai:'chennaicorporation.gov.in/',Coimbatore:'www.ccmc.gov.in/',Tiruchirappalli:'trichycorporation.gov.in/'})[n]||towns+n.toLowerCase().replace('pudukkottai','pudukottai')+'/','','help',alias[n]);
-for(const n of 'Adirampattinam Ambasamudram Ambur Arakkonam Arani Aranthangi Arcot Ariyalur Aruppukottai Attur Bhavani Bodinayakanur Chengalpattu Chidambaram Chinnamanur Colachel Coonoor Cumbum Devakottai Dharapuram Dharmapuri Edanganasalai Gobichettipalayam Gudalur-Tiruppur Gudalur-CBE Gudalur-Theni Gudiyatham Idappadi Jayankondam Jolarpet Kadayanallur Kalakadu Kallakurichi Karamadai Kangeyam Karumathampatti Kanyakumari Kayalpattinam Keelakarai Kollankodu Kodaikanal Komarapalayam Koothanallur Kottakuppam Kovilpatti Krishnagiri Kulithalai Kundrathur Kuzhithurai Lalgudi Madhuranthagam Madukkarai Manamadurai Mangadu Manapparai Mannargudi Maraimalainagar Mayiladuthurai Melur Melvisharam Mettupalayam Mettur Musiri Nagapattinam Guduvancheri Narasingapuram Nelliayalam Nellikuppam Oddanchatram Padmanabhapuram Palani Palladam Pallipalayam Pallapatti Panruti Paramakudi Pattukkottai Perambalur Periyakulam Pernampattu Perundurai Pollachi Poonamallee Ponneri Pugalur Puliangudi Punjaipuliampatti Rajapalayam Ramanathapuram Rameswaram Ranipet Rasipuram Sankarankoil Sathiyamangalam Sattur Sengottai Sholingar Sirkali Sivagangai Sriperumbudur Srivilliputhur Surandai Tenkasi Theni Tharamangalam Thiruchengode Thirumuruganpoondi Thirunindravur Thirupathur Thiruthani Thiruthuraipoondi Thiruvarur Thiruvaiyaru Thiruvathipuram Thiruverkadu Thuraiyur Thuvakudi Tindivanam Tiruchendur Tirukovilur Tirumangalam Tiruvallur Thittagudi Udumalpettai Ulundurpettai Usilampatti Uthagamandalam Vadalur Valparai Vandavasi Vaniyambadi Vedaranyam Vellakovil Vikramasingapuram Villupuram Virudhachalam Virudhunagar Walajapet'.split(' '))add('Municipalities',n,towns+n.toLowerCase()+'/','','help',alias[n]);
-for(const n of 'Avinashi Chengam Harur Kothagiri Mamallapuram Polur Ponnamaravathi Sankagiri'.split(' '))add('Municipalities',n,towns+'list-of-municipality-websites-ulb-locator/','','help','locator');
-
-for(const [n,h] of [["Agricultural Engineering Department","aed.tn.gov.in"],["Agriculture and Farmers Welfare Department","www.tnagrisnet.tn.gov.in"],["Archaeology Department","www.tnarch.gov.in"],["Art and Culture Department","artandculture.tn.gov.in"],["Backward Classes Most Backward Classes and Minorities Welfare Department","bcmbcmw.tn.gov.in"],["Civil Supplies and Consumer Protection Department","consumer.tn.gov.in"],["Department of Textiles","tntextilesschemes.tn.gov.in"],["Employment and Training Department","employmentexchange.tn.gov.in"],["Environment and Climate Change Department","www.environment.tn.gov.in"],["Finance Department","financedept.tn.gov.in"],["Fisheries Department","www.fisheries.tn.gov.in"],["Food Safety and Drug Administration Department","www.drugscontrol.tn.gov.in"],["Handlooms Department","www.tnhandlooms.tn.gov.in"],["Health and Family Welfare Department","tnhealth.tn.gov.in"],["Highways Department","www.tnhighways.tn.gov.in"],["Hindu Religious & Charitable Endowments Department","hrce.tn.gov.in"],["Horticulture and Plantation Crops Department","www.tnhorticulture.tn.gov.in"],["Information Technology Department","it.tn.gov.in"],["Labour Department","labour.tn.gov.in"],["Law Department","www.tn.gov.in"]])if(!records.some(r=>new URL(r.url).hostname===h))add('Departments',n,h+'/');
-const groups=[...new Set(records.map(r=>r.group))];
-function search(q,list=records){
- const terms=q.toLowerCase().replace(/[-&]/g,' ').split(/\s+/).filter(Boolean);
- return list.filter(r=>terms.every(t=>[r.name,r.group,r.ta,r.tags,r.url].join(' ').toLowerCase().replace(/-/g,' ').includes(t)))
+for (const line of catalogue.trim().split("\n")) {
+  if (line.startsWith("#")) group = line.slice(1);
+  else add(group, ...line.split("|"));
 }
-if(typeof module!=='undefined')module.exports={records,groups,search}
+const towns = "www.tnurbantree.tn.gov.in/";
+const alias = {
+  Coimbatore: "Kovai கோவை",
+  Tiruchirappalli: "Trichy Tiruchi திருச்சி",
+  Chennai: "Madras சென்னை",
+  Madurai: "மதுரை",
+  Thoothukudi: "Tuticorin",
+  Uthagamandalam: "Ooty",
+  Nilgiris: "Ooty",
+  Tirunelveli: "Nellai",
+  Kancheepuram: "Kanchipuram",
+  Thanjavur: "Tanjore",
+  Salem: "சேலம்",
+};
+for (const n of "Ariyalur Chengalpattu Chennai Coimbatore Cuddalore Dharmapuri Dindigul Erode Kallakurichi Kancheepuram Kanniyakumari Karur Krishnagiri Madurai Mayiladuthurai Nagapattinam Namakkal Perambalur Pudukkottai Ramanathapuram Ranipet Salem Sivaganga Tenkasi Thanjavur Theni Nilgiris Thoothukudi Tiruchirappalli Tirunelveli Tirupathur Tiruppur Tiruvallur Tiruvannamalai Tiruvarur Vellore Viluppuram Virudhunagar".split(
+  " ",
+))
+  add("Districts", n, n.toLowerCase() + ".nic.in/", "", "help", alias[n]);
+for (const n of "Chennai Avadi Coimbatore Cuddalore Dindigul Erode Hosur Kancheepuram Karaikudi Karur Kumbakonam Madurai Nagercoil Namakkal Pudukkottai Salem Sivakasi Tambaram Thanjavur Thoothukudi Tiruchirappalli Tirunelveli Tiruppur Tiruvannamalai Vellore".split(
+  " ",
+))
+  add(
+    "City corporations",
+    n,
+    {
+      Chennai: "chennaicorporation.gov.in/",
+      Coimbatore: "www.ccmc.gov.in/",
+      Tiruchirappalli: "trichycorporation.gov.in/",
+    }[n] || towns + n.toLowerCase().replace("pudukkottai", "pudukottai") + "/",
+    "",
+    "help",
+    alias[n],
+  );
+for (const n of "Adirampattinam Ambasamudram Ambur Arakkonam Arani Aranthangi Arcot Ariyalur Aruppukottai Attur Bhavani Bodinayakanur Chengalpattu Chidambaram Chinnamanur Colachel Coonoor Cumbum Devakottai Dharapuram Dharmapuri Edanganasalai Gobichettipalayam Gudalur-Tiruppur Gudalur-CBE Gudalur-Theni Gudiyatham Idappadi Jayankondam Jolarpet Kadayanallur Kalakadu Kallakurichi Karamadai Kangeyam Karumathampatti Kanyakumari Kayalpattinam Keelakarai Kollankodu Kodaikanal Komarapalayam Koothanallur Kottakuppam Kovilpatti Krishnagiri Kulithalai Kundrathur Kuzhithurai Lalgudi Madhuranthagam Madukkarai Manamadurai Mangadu Manapparai Mannargudi Maraimalainagar Mayiladuthurai Melur Melvisharam Mettupalayam Mettur Musiri Nagapattinam Guduvancheri Narasingapuram Nelliayalam Nellikuppam Oddanchatram Padmanabhapuram Palani Palladam Pallipalayam Pallapatti Panruti Paramakudi Pattukkottai Perambalur Periyakulam Pernampattu Perundurai Pollachi Poonamallee Ponneri Pugalur Puliangudi Punjaipuliampatti Rajapalayam Ramanathapuram Rameswaram Ranipet Rasipuram Sankarankoil Sathiyamangalam Sattur Sengottai Sholingar Sirkali Sivagangai Sriperumbudur Srivilliputhur Surandai Tenkasi Theni Tharamangalam Thiruchengode Thirumuruganpoondi Thirunindravur Thirupathur Thiruthani Thiruthuraipoondi Thiruvarur Thiruvaiyaru Thiruvathipuram Thiruverkadu Thuraiyur Thuvakudi Tindivanam Tiruchendur Tirukovilur Tirumangalam Tiruvallur Thittagudi Udumalpettai Ulundurpettai Usilampatti Uthagamandalam Vadalur Valparai Vandavasi Vaniyambadi Vedaranyam Vellakovil Vikramasingapuram Villupuram Virudhachalam Virudhunagar Walajapet".split(
+  " ",
+))
+  add("Municipalities", n, towns + n.toLowerCase() + "/", "", "help", alias[n]);
+for (const n of "Avinashi Chengam Harur Kothagiri Mamallapuram Polur Ponnamaravathi Sankagiri".split(
+  " ",
+))
+  add(
+    "Municipalities",
+    n,
+    towns + "list-of-municipality-websites-ulb-locator/",
+    "",
+    "help",
+    "locator",
+  );
+
+for (const [n, h] of [
+  ["Agricultural Engineering Department", "aed.tn.gov.in"],
+  ["Agriculture and Farmers Welfare Department", "www.tnagrisnet.tn.gov.in"],
+  ["Archaeology Department", "www.tnarch.gov.in"],
+  ["Art and Culture Department", "artandculture.tn.gov.in"],
+  [
+    "Backward Classes Most Backward Classes and Minorities Welfare Department",
+    "bcmbcmw.tn.gov.in",
+  ],
+  ["Civil Supplies and Consumer Protection Department", "consumer.tn.gov.in"],
+  ["Department of Textiles", "tntextilesschemes.tn.gov.in"],
+  ["Employment and Training Department", "employmentexchange.tn.gov.in"],
+  ["Environment and Climate Change Department", "www.environment.tn.gov.in"],
+  ["Finance Department", "financedept.tn.gov.in"],
+  ["Fisheries Department", "www.fisheries.tn.gov.in"],
+  [
+    "Food Safety and Drug Administration Department",
+    "www.drugscontrol.tn.gov.in",
+  ],
+  ["Handlooms Department", "www.tnhandlooms.tn.gov.in"],
+  ["Health and Family Welfare Department", "tnhealth.tn.gov.in"],
+  ["Highways Department", "www.tnhighways.tn.gov.in"],
+  ["Hindu Religious & Charitable Endowments Department", "hrce.tn.gov.in"],
+  [
+    "Horticulture and Plantation Crops Department",
+    "www.tnhorticulture.tn.gov.in",
+  ],
+  ["Information Technology Department", "it.tn.gov.in"],
+  ["Labour Department", "labour.tn.gov.in"],
+  ["Law Department", "www.tn.gov.in"],
+])
+  if (!records.some((r) => new URL(r.url).hostname === h))
+    add("Departments", n, h + "/");
+const groups = [...new Set(records.map((r) => r.group))];
+function search(q, list = records) {
+  const terms = q
+    .toLowerCase()
+    .replace(/[-&]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  return list.filter((r) =>
+    terms.every((t) =>
+      [r.name, r.group, r.ta, r.tags, r.url]
+        .join(" ")
+        .toLowerCase()
+        .replace(/-/g, " ")
+        .includes(t),
+    ),
+  );
+}
+if (typeof module !== "undefined") module.exports = { records, groups, search };
