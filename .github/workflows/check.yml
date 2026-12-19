@@ -1,0 +1,14 @@
+name: Portal checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test test.js
+      - run: cmp dist/index.html dist/next-gen/index.html
+
